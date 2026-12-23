@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Security | Vaultify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Vaultify</h2>
+
+            <nav>
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/vault.html">My Vault</a>
+                <a href="/password_generator.html">Password Generator</a>
+                <a href="/security.html" class="active">Security</a>
+                <a href="/settings.html">Settings</a>
+            </nav>
+
+            <form action="/logout" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-link">Logout</button>
+            </form>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Security Center</h1>
+                    <p>Monitor the strength and safety of your saved passwords.</p>
+                </div>
+
+                <div class="user-profile">
+                    <span>Welcome, {{ username }}!</span>
+                </div>
+            </header>
+
+            <!-- Security Score -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <h3>Security Score</h3>
+                    <p class="summary-number" id="securityScore">--</p>
+                    <span>Overall password health</span>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Weak Passwords</h3>
+                    <p class="summary-number" id="weakCount">0</p>
+                    <span>Passwords needing improvement</span>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Reused Passwords</h3>
+                    <p class="summary-number" id="reusedCount">0</p>
+                    <span>Passwords used more than once</span>
+                </div>
+
+            </section>
+
+            <!-- Security Analysis -->
+            <section class="vault-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Password Analysis</h2>
+                        <p>Review the security of your saved credentials.</p>
+                    </div>
+
+                    <button type="button" class="add-password-btn"
+                            id="scanSecurity">
+                        Scan Now
+                    </button>
+                </div>
+
+                <div id="securityResults">
+                    <div class="empty-vault">
+                        <h3>No security scan performed</h3>
+                        <p>Click Scan Now to analyze your saved passwords.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Recommendations -->
+            <section class="vault-section">
+                <h2>Security Recommendations</h2>
+
+                <div class="security-tips">
+                    <div class="summary-card">
+                        <h3>Use Strong Passwords</h3>
+                        <p>Use a combination of uppercase, lowercase, numbers and symbols.</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Avoid Reusing Passwords</h3>
+                        <p>Use a unique password for every website and application.</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Enable Two-Factor Authentication</h3>
+                        <p>Add an extra layer of protection to your accounts.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/js/security.js"></script>
+</body>
+</html>

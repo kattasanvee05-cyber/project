@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Two-Factor Authentication | Vaultify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="auth-page">
+    <main class="auth-container">
+        <section class="auth-card">
+            {% if mode == "setup" %}
+                <h1>Set Up Two-Factor Authentication</h1>
+                <p class="auth-subtitle">Scan the QR code in your authenticator app, then enter its six-digit code.</p>
+                {% if qr_code %}
+                    <img src="data:image/png;base64,{{ qr_code }}" alt="Authenticator setup QR code">
+                {% endif %}
+                {% if totp_secret %}
+                    <p>Manual setup key</p>
+                    <div class="code-box">{{ totp_secret }}</div>
+                {% endif %}
+                <form id="totpForm" action="/totp/setup" method="post">
+            {% elif mode == "manage" %}
+                <h1>Regenerate Recovery Codes</h1>
+                <p class="auth-subtitle">Confirm a current authenticator code to replace your recovery codes.</p>
+                <form id="totpForm" action="/totp/setup" method="post">
+            {% elif mode == "recovery" %}
+                <h1>Use a Recovery Code</h1>
+                <p class="auth-subtitle">Enter one of your unused recovery codes to set up a new authenticator.</p>
+                <form id="totpForm" action="/recovery" method="post">
+            {% else %}
+                <h1>Verify Your Identity</h1>
+                <p class="auth-subtitle">Enter the six-digit code from your authenticator app.</p>
+                <form id="totpForm" action="/totp/verify" method="post">
+            {% endif %}
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {% if mode == "recovery" %}
+                        <div class="form-group">
+                            <label for="recoveryCode">Recovery code</label>
+                            <input id="recoveryCode" name="recovery_code" type="text"
+                                   autocomplete="one-time-code" required>
+                        </div>
+                    {% else %}
+                        <div class="form-group">
+                            <label for="totpCode">Authenticator code</label>
+                            <input id="totpCode" name="totp_code" type="text" inputmode="numeric"
+                                   pattern="[0-9 ]{6,8}" maxlength="8" autocomplete="one-time-code" required>
+                        </div>
+                    {% endif %}
+                    <button class="submit-btn" type="submit">
+                        {% if mode == "setup" %}Enable Two-Factor Authentication
+                        {% elif mode == "manage" %}Regenerate Recovery Codes
+                        {% elif mode == "recovery" %}Verify Recovery Code
+                        {% else %}Verify and Continue{% endif %}
+                    </button>
+                </form>
+            <p id="totpMessage" class="form-message" role="status"></p>
+            <section id="recoveryCodes" hidden>
+                <h2>Save your recovery codes</h2>
+                <p>These codes are shown once. Store them somewhere safe.</p>
+                <div id="recoveryCodeList"></div>
+                <button id="continueAfterRecovery" class="submit-btn" type="button">Continue to Vault</button>
+            </section>
+            {% if mode == "verify" %}
+                <p class="auth-footer"><a href="/recovery">Use a recovery code</a></p>
+            {% endif %}
+        </section>
+    </main>
+    <script src="/static/js/totp.js"></script>
+</body>
+</html>

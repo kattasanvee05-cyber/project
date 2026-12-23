@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Settings | Vaultify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Vaultify</h2>
+
+            <nav>
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/vault.html">My Vault</a>
+                <a href="/password_generator.html">Password Generator</a>
+                <a href="/security.html">Security</a>
+                <a href="/settings.html" class="active">Settings</a>
+            </nav>
+
+            <form action="/logout" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-link">Logout</button>
+            </form>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your account and security preferences.</p>
+                </div>
+
+                <div class="user-profile">
+                    <span>Welcome, {{ username }}!</span>
+                </div>
+            </header>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="form-message" role="status">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Account Information -->
+            <section class="vault-section settings-section">
+
+                <h2>Account Information</h2>
+                <p>View your account details.</p>
+
+                <form id="profileForm" action="/settings/profile" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="form-group">
+                        <label for="userName">Username</label>
+                        <input type="text" id="userName" name="username"
+                               autocomplete="username" required>
+                    </div>
+                    <button type="submit" id="saveProfile" class="add-password-btn">
+                        Save Profile
+                    </button>
+                </form>
+
+                <p id="profileMessage"></p>
+
+            </section>
+
+            <!-- Change Password -->
+            <section class="vault-section settings-section">
+
+                <h2>Change Master Password</h2>
+                <p>Update your account's master password.</p>
+
+                <form id="changePasswordForm" action="/settings/password" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" name="current_password"
+                               autocomplete="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" name="new_password"
+                               autocomplete="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" name="confirm_password"
+                               autocomplete="new-password" required>
+                    </div>
+                    <button type="submit" id="changePassword" class="add-password-btn">
+                        Update Password
+                    </button>
+                </form>
+
+                <p id="passwordSettingsMessage"></p>
+
+            </section>
+
+            <!-- Two Factor Authentication -->
+            <section class="vault-section settings-section">
+
+                <h2>Two-Factor Authentication</h2>
+                <p>Add an extra layer of protection to your account.</p>
+
+                <div class="two-factor-option">
+                    <div>
+                        <h3>Authenticator App (TOTP)</h3>
+                        <p>Use an authenticator app to generate verification codes.</p>
+                    </div>
+
+                    <a id="enable2FA" class="add-password-btn" href="/totp/setup">Manage 2FA</a>
+                </div>
+
+                <p id="twoFactorMessage"></p>
+
+            </section>
+
+            <section class="vault-section settings-section">
+                <h2>Automatic Vault Lock</h2>
+                <p>Choose how long the vault can remain inactive before it locks.</p>
+                <form id="timeoutForm" action="/settings/timeout" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="form-group">
+                        <label for="timeoutMinutes">Lock after</label>
+                        <select id="timeoutMinutes" name="timeout_minutes">
+                            <option value="1">1 minute</option>
+                            <option value="5">5 minutes</option>
+                            <option value="10">10 minutes</option>
+                            <option value="15">15 minutes</option>
+                            <option value="30">30 minutes</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="add-password-btn">Save Timeout</button>
+                </form>
+                <p id="timeoutMessage"></p>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/js/settings.js?v=20261222-no-backup-status"></script>
+</body>
+</html>

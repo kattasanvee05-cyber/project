@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>My Vault | Vaultify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Vaultify</h2>
+
+            <nav>
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/vault.html" class="active">My Vault</a>
+                <a href="/password_generator.html">Password Generator</a>
+                <a href="/security.html">Security</a>
+                <a href="/settings.html">Settings</a>
+            </nav>
+
+            <form action="/logout" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-link">Logout</button>
+            </form>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>My Vault</h1>
+                    <p>View and manage your saved credentials.</p>
+                </div>
+            </header>
+
+            <!-- Search -->
+            <section class="vault-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Saved Credentials</h2>
+                        <p>All your saved accounts in one place.</p>
+                    </div>
+                </div>
+
+                <div class="vault-search">
+                    <input
+                        type="search"
+                        id="searchVault"
+                        placeholder="Search website or username..."
+                    >
+                </div>
+
+                <div id="vaultList"></div>
+
+                <div class="empty-vault" id="emptyVault">
+                    <h3>Your vault is empty</h3>
+                    <p>Add passwords from your dashboard.</p>
+                </div>
+
+            </section>
+
+<!-- Edit Credential Popup -->
+<div class="modal" id="editPasswordModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Edit Credential</h2>
+            <button type="button" id="closeEditModal" class="close-btn">&times;</button>
+        </div>
+
+        <form id="editPasswordForm" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="hidden" id="editCredentialId">
+
+            <div class="form-group">
+                <label for="editSiteName">Website / Application</label>
+                <input type="text" id="editSiteName" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editSiteUrl">Website URL</label>
+                <input type="url" id="editSiteUrl" name="url">
+            </div>
+
+            <div class="form-group">
+                <label for="editUsername">Username / Email</label>
+                <input type="text" id="editUsername" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editPassword">Password</label>
+                <input type="password" id="editPassword" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editNotes">Notes</label>
+                <textarea id="editNotes" name="notes"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelEditModal" class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="add-password-btn">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+        </main>
+    </div>
+
+    <script src="/static/js/vault.js"></script>
+
+</body>
+</html>
